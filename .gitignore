@@ -1,0 +1,15 @@
+# Python virtual environment (rebuild with python3 -m venv venv)
+venv/
+
+# YOLO model weights (auto-download, too big for git)
+*.pt
+*_ncnn_model/
+
+# Python clutter
+__pycache__/
+*.pyc
+
+# Saved camera frames and test output
+frames/
+*.jpg
+*.mp4
