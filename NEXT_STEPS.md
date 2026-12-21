@@ -1,10 +1,10 @@
 # Next steps (updated 2026-12-20)
 
-Status: repo has only README + .gitignore. Pi not yet checked from the new laptop.
+Status: repo has only README + .gitignore. Pi checked 2026-12-20: SSH key works, ~/mosquito_project has README + venv only (no hello.py yet).
 
 ## Now
-- [ ] Add the new laptop's SSH key to the Pi (one PowerShell command, needs the Pi password)
-- [ ] Check what's on the Pi: is the venv built, is `hello.py` there? (B1)
+- [x] Add the new laptop's SSH key to the Pi
+- [x] Check what's on the Pi: venv built, hello.py not yet written
 - [ ] Confirm which parts arrived (laser, servos, pan-tilt bracket, PCA9685, 5 V supply, kill switch, breadboard kit, jumpers, glasses, multimeter)
 
 ## Brain (behind schedule, was due Dec 17)
