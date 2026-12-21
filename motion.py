@@ -48,8 +48,12 @@ while True:
             cv2.circle(frame, (sx, sy), 10, (255, 0, 0), 2)     # FIX 2: blue = smoothed
             print("target", sx, sy)
 
-    cv2.imshow("motion", frame)
-    cv2.imshow("mask", mask)
+    small = cv2.resize(frame, (960, 540))            # display only; tracking used full size
+    small_mask = cv2.resize(mask, (960, 540))
+    cv2.imshow("motion", small)
+    cv2.imshow("mask", small_mask)
+    cv2.moveWindow("motion", 0, 0)                   # left half of the screen
+    cv2.moveWindow("mask", 960, 0)
     if cv2.waitKey(1) & 0xFF == ord("q"):
         break
 
