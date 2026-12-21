@@ -1,6 +1,6 @@
 # Next steps (updated 2026-12-20)
 
-Status 2026-12-20: B1 done. hello.py pushed (de60466). On the Pi, a hello.py edit and .vscode/settings.json are not committed yet (user chose not to push).
+Status 2026-12-20: B2 done. see.py + motion.py pushed (a012530); motion.py 960x540 display resize still uncommitted on the Pi. On the Pi, a hello.py edit and .vscode/settings.json are not committed yet (user chose not to push).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
 ## Now
@@ -10,8 +10,8 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 
 ## Brain (behind schedule, was due Dec 17)
 - [x] B1 Linux basics, venv, hello.py, first push
-- [ ] B2 see.py live window, motion.py tracker  <- NEXT: plug in webcam, pip install opencv-python in the venv, needs a monitor or VNC for the window
-- [ ] B3 YOLO live detection, watch chip temperature
+- [x] B2 see.py live window (30 fps @1280x720 with MJPG; YUYV caps at 5), motion.py background-subtraction tracker + smoothing
+- [ ] B3 YOLO live detection, watch chip temperature  <- NEXT. Motion tracker merges hand+bottle; YOLO class filter fixes it
 - [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
 - [ ] B5 detect.py, commit and push
 
@@ -29,6 +29,11 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 ## Portfolio (recruiting depends on this)
 - [ ] Photos + short video of each milestone
 - [ ] Fill in resume numbers: fps, range, aim error, loop latency
+
+## Pi setup facts (2026-12-20)
+- Webcam Brio 100 = /dev/video0 (uvcvideo). Always set FOURCC MJPG before width/height.
+- OpenCV 5.1.0 in venv (pip opencv-python). DISPLAY=:0 in ~/.bashrc; monitor 1920x1080, so two windows at 960x540.
+- B2 guide: https://claude.ai/artifact/DHxjKM8JeMDYsrVwK8fcYK
 
 ## Decisions (2026-12-20)
 - Target: a stand-in object for v1. Real mosquitoes would need a much better camera, so the final target may be something bigger.
