@@ -5,7 +5,7 @@ Status: repo has only README + .gitignore. Pi checked 2026-12-20: SSH key works,
 ## Now
 - [x] Add the new laptop's SSH key to the Pi
 - [x] Check what's on the Pi: venv built, hello.py not yet written
-- [ ] Confirm which parts arrived (laser, servos, pan-tilt bracket, PCA9685, 5 V supply, kill switch, breadboard kit, jumpers, glasses, multimeter)
+- [x] Confirm which parts arrived (all but 2, not needed yet)
 
 ## Brain (behind schedule, was due Dec 17)
 - [ ] B1 Linux basics, venv, hello.py, first push
@@ -28,3 +28,9 @@ Status: repo has only README + .gitignore. Pi checked 2026-12-20: SSH key works,
 ## Portfolio (recruiting depends on this)
 - [ ] Photos + short video of each milestone
 - [ ] Fill in resume numbers: fps, range, aim error, loop latency
+
+## Decisions (2026-12-20)
+- Target: a stand-in object for v1. Real mosquitoes would need a much better camera, so the final target may be something bigger.
+- Parts: most have arrived; 2 items are still missing, and they aren't needed until later in the Body phase.
+- Repo is public (for the portfolio).
+- Time budget: ~10 hrs/week through Jan 19.
