@@ -1,6 +1,7 @@
 # Next steps (updated 2026-12-20)
 
-Status: repo has only README + .gitignore. Pi checked 2026-12-20: SSH key works, ~/mosquito_project has README + venv only (no hello.py yet).
+Status 2026-12-20: B1 done. hello.py pushed (de60466). On the Pi, a hello.py edit and .vscode/settings.json are not committed yet (user chose not to push).
+Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
 ## Now
 - [x] Add the new laptop's SSH key to the Pi
@@ -8,8 +9,8 @@ Status: repo has only README + .gitignore. Pi checked 2026-12-20: SSH key works,
 - [x] Confirm which parts arrived (all but 2, not needed yet)
 
 ## Brain (behind schedule, was due Dec 17)
-- [ ] B1 Linux basics, venv, hello.py, first push
-- [ ] B2 see.py live window, motion.py tracker
+- [x] B1 Linux basics, venv, hello.py, first push
+- [ ] B2 see.py live window, motion.py tracker  <- NEXT: plug in webcam, pip install opencv-python in the venv, needs a monitor or VNC for the window
 - [ ] B3 YOLO live detection, watch chip temperature
 - [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
 - [ ] B5 detect.py, commit and push
