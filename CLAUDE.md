@@ -9,6 +9,7 @@ Raspberry Pi 5 + Logitech Brio 100 + YOLO finds a target; PCA9685-driven MG90S p
 
 ## Files now
 - `see.py`: live view + fps counter. `motion.py`: background-subtraction tracker with smoothing. `hello.py`: first test.
+- `cad/`: STEP and drill template, exported from the 3D Builds artifact linked in README. Edit the design there, then re-export.
 - `NEXT_STEPS.md`: status and plan. Read it first and update it before ending a session.
 
 ## Planned architecture (these files don't exist until NEXT_STEPS.md says so)

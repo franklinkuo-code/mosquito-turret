@@ -11,6 +11,13 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 - [x] Check what's on the Pi: venv built, hello.py not yet written
 - [x] Confirm which parts arrived (all but 2, not needed yet)
 
+## CAD (2026-12-22, designed, not built)
+3D model, build steps and drill template: https://claude.ai/artifact/JctZCJVxPT7AgzdZDDhaf1 (files also in cad/)
+- [ ] **Read the laser's label. Don't power it unless it says Class 2, <1 mW.** Otherwise swap it for the LPT version (same size)
+- [ ] Before drilling, measure and compare with the CAD: bracket holes and size, servo tabs, PCA9685 holes, laser diameter (7 mm)
+- [ ] Print cad/drill-template.pdf at 100% and check the scale bar with a ruler
+- [ ] Have someone experienced look over the design before using it
+
 ## Schedule (re-planned Dec 22, about 10 hrs/week)
 | Phase | Dates |
 |---|---|
@@ -31,7 +38,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 ## Body (Dec 30 - Jan 9)
 - [ ] Y1 Voltage, current, ground; plan wiring
 - [ ] Y2 One servo on the PCA9685, servo_test.py
-- [ ] Y3 Build pan-tilt, aim(pan, tilt)
+- [ ] Y3 Build pan-tilt from the CAD (Build it tab), aim(pan, tilt)
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
 
