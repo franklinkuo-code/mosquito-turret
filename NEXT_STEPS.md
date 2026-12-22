@@ -1,33 +1,46 @@
-# Next steps (updated 2026-12-20)
+# Next steps (updated 2026-12-22)
 
-Status 2026-12-20: B2 done. see.py + motion.py pushed (a012530); motion.py 960x540 display resize still uncommitted on the Pi. On the Pi, a hello.py edit and .vscode/settings.json are not committed yet (user chose not to push).
+Status 2026-12-22: B2 done, B3 next. motion.py now keeps decimals while smoothing (it used to stop up to 3 px short) and forgets a lost target. Tested on synthetic video only, not on the Pi yet.
+On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
 ## Now
+- [ ] On the Pi: run `git status` and `git diff motion.py`. If the only motion.py change is the 960x540 resize (already on GitHub), run `git restore motion.py`, then `git pull`
+- [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
 - [x] Add the new laptop's SSH key to the Pi
 - [x] Check what's on the Pi: venv built, hello.py not yet written
 - [x] Confirm which parts arrived (all but 2, not needed yet)
 
-## Brain (behind schedule, was due Dec 17)
+## Schedule (re-planned Dec 22, about 10 hrs/week)
+| Phase | Dates |
+|---|---|
+| Brain B3-B5 | Dec 22 - Dec 29 |
+| Body Y1-Y6 | Dec 30 - Jan 9 |
+| Nervous system | Jan 10 - Jan 17 |
+| Buffer, video, final numbers | Jan 18 - Jan 19 |
+
+If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety checks.
+
+## Brain (Dec 22-29)
 - [x] B1 Linux basics, venv, hello.py, first push
 - [x] B2 see.py live window (30 fps @1280x720 with MJPG; YUYV caps at 5), motion.py background-subtraction tracker + smoothing
 - [ ] B3 YOLO live detection, watch chip temperature  <- NEXT. Motion tracker merges hand+bottle; YOLO class filter fixes it
 - [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
 - [ ] B5 detect.py, commit and push
 
-## Body (Dec 18-31, at home)
+## Body (Dec 30 - Jan 9)
 - [ ] Y1 Voltage, current, ground; plan wiring
 - [ ] Y2 One servo on the PCA9685, servo_test.py
 - [ ] Y3 Build pan-tilt, aim(pan, tilt)
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
 
-## Nervous system (January, done Jan 19)
+## Nervous system (Jan 10-17, all done Jan 19)
 - [ ] Autonomous tracking in turret.py
 - [ ] Safety checks pass, known_good.cfg saved
 
 ## Portfolio (recruiting depends on this)
-- [ ] Photos + short video of each milestone
+- [ ] Photos + short video of each milestone (add the first one to README.md: motion.py tracking the bottle)
 - [ ] Fill in resume numbers: fps, range, aim error, loop latency
 
 ## Pi setup facts (2026-12-20)
