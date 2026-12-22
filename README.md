@@ -16,7 +16,7 @@ A Raspberry Pi 5 camera turret that finds a small target with computer vision an
 
 A 12 x 10 in plywood base with a fixed webcam post and a two-servo pan-tilt head, made with hand tools (no 3D printing). Not built yet.
 
-- [3D model, demo and build steps](https://claude.ai/artifact/JctZCJVxPT7AgzdZDDhaf1) (modeled with Claude 3D Builds)
+- [3D model and demo](https://claude.ai/artifact/JctZCJVxPT7AgzdZDDhaf1) (modeled with Claude 3D Builds)
 - `cad/turret.step`: open in SolidWorks. `cad/drill-template.pdf`: print at 100% and check the scale bar before drilling
 
 | Checked in CAD, 2026-12-22 | Result | Method |
