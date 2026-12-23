@@ -1,11 +1,16 @@
 # Next steps (updated 2026-12-23)
 
-Status 2026-12-22: B2 done, B3 next. motion.py now keeps decimals while smoothing (it used to stop up to 3 px short) and forgets a lost target. Tested on synthetic video only, not on the Pi yet.
+Status 2026-12-23: B3 nearly done. yolo_live.py runs on the Pi at 5 fps, 79.6 C, no throttling. Left: target test and 10-minute temperature run (see Now). motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
 ## Now
-- [ ] On the Pi: run `git status` and `git diff motion.py`. If the only motion.py change is the 960x540 resize (already on GitHub), run `git restore motion.py`, then `git pull`
+- [ ] Start: VS Code > Remote-SSH > frank > ~/mosquito_project. Then `git pull`, `source venv/bin/activate`, `webcam-off`, `python yolo_live.py`
+- [ ] Target test: bottle out of view, hold the real phone at 0.5, 1 and 2 m (about 10 s each, both sides, moving slowly). Note flicker, label changes, and whether an empty hand gets a box
+- [ ] Run yolo_live.py for 10 minutes. Record peak temperature (`watch -n 2 vcgencmd measure_temp`) and `vcgencmd get_throttled`
+- [ ] Optional: add `imgsz=320` to the model(...) call and compare fps
+- [ ] If the phone is steady: tick B3, set `classes=[67]`, start B4 (box center -> x, y)
+- [x] Sync the Pi with GitHub, install ultralytics 8.4.254
 - [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
 - [x] Add the new laptop's SSH key to the Pi
 - [x] Check what's on the Pi: venv built, hello.py not yet written
@@ -33,7 +38,8 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - [x] B2 see.py live window (30 fps @1280x720 with MJPG; YUYV caps at 5), motion.py background-subtraction tracker + smoothing
 - [ ] B3 YOLO live detection, watch chip temperature  <- NEXT. Motion tracker merges hand+bottle; YOLO class filter fixes it
   - Measured night of 2026-12-22/23: yolo_live.py, yolo26n.pt (PyTorch, default image size), 1280x720 camera: 5 fps (on-screen counter), 79.6 C chip (vcgencmd measure_temp, run length not recorded). get_throttled=0x0 afterwards, so no throttling. Fan works.
-  - Still to confirm for B3: box on the bottle, none on the hand
+  - Water bottle gets labelled "cell phone" at about 0.67 confidence (read off screen), so raising conf won't fix it. Leaning toward the real phone as the target
+  - Still to confirm for B3: steady box on the target, none on the hand
 - [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
 - [ ] B5 detect.py, commit and push
 
