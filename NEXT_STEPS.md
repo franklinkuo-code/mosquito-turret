@@ -1,4 +1,4 @@
-# Next steps (updated 2026-12-22)
+# Next steps (updated 2026-12-23)
 
 Status 2026-12-22: B2 done, B3 next. motion.py now keeps decimals while smoothing (it used to stop up to 3 px short) and forgets a lost target. Tested on synthetic video only, not on the Pi yet.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
@@ -32,6 +32,8 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - [x] B1 Linux basics, venv, hello.py, first push
 - [x] B2 see.py live window (30 fps @1280x720 with MJPG; YUYV caps at 5), motion.py background-subtraction tracker + smoothing
 - [ ] B3 YOLO live detection, watch chip temperature  <- NEXT. Motion tracker merges hand+bottle; YOLO class filter fixes it
+  - Measured night of 2026-12-22/23: yolo_live.py, yolo26n.pt (PyTorch, default image size), 1280x720 camera: 5 fps (on-screen counter), 79.6 C chip (vcgencmd measure_temp, run length not recorded). get_throttled=0x0 afterwards, so no throttling. Fan works.
+  - Still to confirm for B3: box on the bottle, none on the hand
 - [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
 - [ ] B5 detect.py, commit and push
 
