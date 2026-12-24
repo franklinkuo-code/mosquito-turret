@@ -7,8 +7,8 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 ## Now
 - [ ] Start: VS Code > Remote-SSH > frank > ~/mosquito_project. Then `git pull`, `source venv/bin/activate`, `webcam-off`, `python yolo_live.py`
 - [ ] Screen side of the phone at 2 m: does detect.py keep printing (x, y)?
-- [ ] Heat: soft temperature limit was reached on 2026-12-23. Try `imgsz=320` or better cooling, then time a 10-minute run and record peak temperature and `vcgencmd get_throttled` (reboot first to clear the flags)
-- [ ] Compare fps and detection range with `imgsz=320` against the default
+- [ ] Heat: improve cooling or cap the frame rate, then time a 10-minute run at the default image size (`~/heat_test/run.sh` on the Pi logs temperature, flags and frames to log.csv)
+- [x] Tried `imgsz=320`, went back to the default (numbers under B3). For speed, try NCNN at the default size
 - [ ] When both pass: tick B3, start Y1
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
 - [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
@@ -43,6 +43,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
   - Decision: target is the phone, screen side facing the camera, held by the edges
   - detect.py run 2026-12-23 evening: peak 80.1 C (read by eye from watch, run length not recorded). get_throttled read 0x0 when first checked, then 0x80000 at 18:47: the soft temperature limit was reached at some point since boot; no undervoltage or hard throttling flags
   - Empty hand gives None. Back of the phone still drops to None sometimes at 1-2 m, better than the earlier test
+  - imgsz=320 test 2026-12-23 (logged every 2 s, stopped early at 277 s): 13.4 fps after the first minute, peak 82.3 C at 205 s. Detection looked much worse by eye. Not a fix for heat: the loop has no speed limit, so the chip stays busy
   - Still to confirm for B3: screen side at 2 m, timed 10-minute temperature run
 - [x] B4 Pick a stand-in target (phone), get its (x, y)
 - [x] B5 detect.py, commit and push
