@@ -1,16 +1,17 @@
 # Next steps (updated 2026-12-23)
 
-Status 2026-12-23: B4 and B5 done, detect.py runs on the Pi. B3 has two checks left (see Now). motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
+Status 2026-12-23: Brain (B1-B5) done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y1. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
 ## Now
 - [ ] Start: VS Code > Remote-SSH > frank > ~/mosquito_project. Then `git pull`, `source venv/bin/activate`, `webcam-off`, `python yolo_live.py`
 - [x] Screen side of the phone at 2 m: works well (2026-12-23, by eye, NCNN)
-- [ ] Heat: 10-minute run missed the 75 C goal. Reseat the cooler (check thermal pads and pins), rerun `bash ~/heat_test/run.sh` on the Pi. If still hot, lower the cap to 7.5 fps (a third cap.grab() in detect.py)
+- [x] Heat: fixed by fitting the cooler's thermal pads (numbers under B3). Rerun any time with `bash ~/heat_test/run.sh` on the Pi
 - [x] Tried `imgsz=320`, went back to the default (numbers under B3)
 - [x] NCNN installed, detect.py uses it with a 10 fps cap. Model folder is git-ignored; export command is in detect.py
-- [ ] When both pass: tick B3, start Y1
+- [ ] Start Y1 (voltage, current, ground, wiring plan)
+- [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
 - [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
 - [x] Add the new laptop's SSH key to the Pi
@@ -37,7 +38,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 ## Brain (Dec 22-29)
 - [x] B1 Linux basics, venv, hello.py, first push
 - [x] B2 see.py live window (30 fps @1280x720 with MJPG; YUYV caps at 5), motion.py background-subtraction tracker + smoothing
-- [ ] B3 YOLO live detection, watch chip temperature  <- NEXT. Motion tracker merges hand+bottle; YOLO class filter fixes it
+- [x] B3 YOLO live detection, watch chip temperature. Motion tracker merges hand+bottle; YOLO class filter fixes it
   - Measured night of 2026-12-22/23: yolo_live.py, yolo26n.pt (PyTorch, default image size), 1280x720 camera: 5 fps (on-screen counter), 79.6 C chip (vcgencmd measure_temp, run length not recorded). get_throttled=0x0 afterwards, so no throttling. Fan works.
   - Water bottle gets labelled "cell phone" at about 0.67 confidence (read off screen), so raising conf won't fix it. Leaning toward the real phone as the target
   - Phone test 2026-12-23 (by eye, yolo_live.py, conf=0.4): box works pretty well overall. Back (camera side) of the iPhone is not detected past 1 m. Fingers over the phone shrink the box to the uncovered part, which shifts its center
@@ -49,12 +50,14 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
   - detect.py with NCNN + 10 fps cap, 60 s run, cooler (Armor Lite V5) with outer case off: 9.98 fps, peak in sampled log rows 74.1 C, get_throttled 0x0. Still climbing slowly, so not a steady-state number
   - 2 m test 2026-12-23 (by eye, detect.py with NCNN): screen side works well, back doesn't. Likely cause: reflections off the silver case (not tested)
   - 10-minute run 2026-12-23 (599 s, logged every 2 s, NCNN, 10 fps cap, fullscreen window, outer case off, started warm): 9.9 fps, peak 81.2 C, mean 79.3 C after 5 min. Soft temperature limit reached (0x80000), no hard throttling or undervoltage flags. Fan 7475 rpm at the end
-  - Still open for B3: heat under 75 C
+  - Cause of the heat: the cooler had no thermal pads. Pad sizes per 52Pi's diagram: 17x17x1.5 mm on the main chip, 12x15x3 mm on the memory
+  - 10-minute run 2026-12-23 with pads (600 s, logged every 2 s, same detect.py settings, cooler start): 9.8 fps, peak 52.1 C, mean 49.6 C after 5 min, get_throttled 0x0, fan about 2350 rpm. Without pads: peak 81.2 C, mean 79.3 C
+  - Keep the fan cord tied clear of the blades (it was hitting them)
 - [x] B4 Pick a stand-in target (phone), get its (x, y)
 - [x] B5 detect.py, commit and push
 
 ## Body (Dec 30 - Jan 9)
-- [ ] Y1 Voltage, current, ground; plan wiring
+- [ ] Y1 Voltage, current, ground; plan wiring  <- NEXT
 - [ ] Y2 One servo on the PCA9685, servo_test.py
 - [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
