@@ -39,7 +39,9 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - [ ] B3 YOLO live detection, watch chip temperature  <- NEXT. Motion tracker merges hand+bottle; YOLO class filter fixes it
   - Measured night of 2026-12-22/23: yolo_live.py, yolo26n.pt (PyTorch, default image size), 1280x720 camera: 5 fps (on-screen counter), 79.6 C chip (vcgencmd measure_temp, run length not recorded). get_throttled=0x0 afterwards, so no throttling. Fan works.
   - Water bottle gets labelled "cell phone" at about 0.67 confidence (read off screen), so raising conf won't fix it. Leaning toward the real phone as the target
-  - Still to confirm for B3: steady box on the target, none on the hand
+  - Phone test 2026-12-23 (by eye, yolo_live.py, conf=0.4): box works pretty well overall. Back (camera side) of the iPhone is not detected past 1 m. Fingers over the phone shrink the box to the uncovered part, which shifts its center
+  - Decision: target is the phone, screen side facing the camera, held by the edges
+  - Still to confirm for B3: screen side at 2 m, no box on an empty hand, 10-minute temperature run
 - [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
 - [ ] B5 detect.py, commit and push
 
