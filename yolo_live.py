@@ -18,8 +18,15 @@ while True:
         print("no frame. Webcam plugged in? webcam-off run?")
         break
     count += 1
-    results = model(frame, classes=[39, 67], conf=0.4, verbose=False)
+    results = model(frame, classes=[67], conf=0.4, verbose=False)
     frame = results[0].plot()
+    boxes = results[0].boxes
+    if len(boxes) > 0:
+        best = int(boxes.conf.argmax())          # most confident box
+        x, y, bw, bh = boxes.xywh[best].tolist() # center x, center y, width, height
+        x, y = int(x), int(y)
+        cv2.circle(frame, (x, y), 8, (255, 0, 0), -1)
+        print(x, y)
     if time.time() - start >= 1:
         fps = count
         count = 0
