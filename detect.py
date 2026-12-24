@@ -1,9 +1,11 @@
 from ultralytics import YOLO
 
-model = YOLO("yolo26n.pt")
+# NCNN copy of yolo26n.pt, about 5x faster on the Pi. If the folder is missing, make it with:
+# yolo export model=yolo26n.pt format=ncnn imgsz=384,640
+model = YOLO("yolo26n_ncnn_model", task="detect")
 def find_target(frame):
 
-    results = model(frame, classes =[67], conf=0.4, verbose = False)
+    results = model(frame, classes=[67], conf=0.4, imgsz=[384, 640], verbose=False)
     boxes = results [0].boxes
     if len(boxes) == 0:
         return None
@@ -18,6 +20,9 @@ if __name__ == "__main__":
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
     while True:
+        # Skip 2 of every 3 camera frames: 30 fps becomes 10, so the chip can rest
+        cap.grab()
+        cap.grab()
         ok, frame = cap.read()
         if not ok:
             print("no frame. Run webcam-off?")
