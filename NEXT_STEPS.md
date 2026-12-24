@@ -1,15 +1,15 @@
 # Next steps (updated 2026-12-23)
 
-Status 2026-12-23: B3 nearly done. yolo_live.py runs on the Pi at 5 fps, 79.6 C, no throttling. Left: target test and 10-minute temperature run (see Now). motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
+Status 2026-12-23: B4 and B5 done, detect.py runs on the Pi. B3 has two checks left (see Now). motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
 ## Now
 - [ ] Start: VS Code > Remote-SSH > frank > ~/mosquito_project. Then `git pull`, `source venv/bin/activate`, `webcam-off`, `python yolo_live.py`
-- [ ] Target test: bottle out of view, hold the real phone at 0.5, 1 and 2 m (about 10 s each, both sides, moving slowly). Note flicker, label changes, and whether an empty hand gets a box
-- [ ] Run yolo_live.py for 10 minutes. Record peak temperature (`watch -n 2 vcgencmd measure_temp`) and `vcgencmd get_throttled`
-- [ ] Optional: add `imgsz=320` to the model(...) call and compare fps
-- [ ] If the phone is steady: tick B3, set `classes=[67]`, start B4 (box center -> x, y)
+- [ ] Screen side of the phone at 2 m: does detect.py keep printing (x, y)?
+- [ ] Heat: soft temperature limit was reached on 2026-12-23. Try `imgsz=320` or better cooling, then time a 10-minute run and record peak temperature and `vcgencmd get_throttled` (reboot first to clear the flags)
+- [ ] Compare fps and detection range with `imgsz=320` against the default
+- [ ] When both pass: tick B3, start Y1
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
 - [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
 - [x] Add the new laptop's SSH key to the Pi
@@ -41,9 +41,11 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
   - Water bottle gets labelled "cell phone" at about 0.67 confidence (read off screen), so raising conf won't fix it. Leaning toward the real phone as the target
   - Phone test 2026-12-23 (by eye, yolo_live.py, conf=0.4): box works pretty well overall. Back (camera side) of the iPhone is not detected past 1 m. Fingers over the phone shrink the box to the uncovered part, which shifts its center
   - Decision: target is the phone, screen side facing the camera, held by the edges
-  - Still to confirm for B3: screen side at 2 m, no box on an empty hand, 10-minute temperature run
-- [ ] B4 Pick a stand-in target (phone/bottle), get its (x, y)
-- [ ] B5 detect.py, commit and push
+  - detect.py run 2026-12-23 evening: peak 80.1 C (read by eye from watch, run length not recorded). get_throttled read 0x0 when first checked, then 0x80000 at 18:47: the soft temperature limit was reached at some point since boot; no undervoltage or hard throttling flags
+  - Empty hand gives None. Back of the phone still drops to None sometimes at 1-2 m, better than the earlier test
+  - Still to confirm for B3: screen side at 2 m, timed 10-minute temperature run
+- [x] B4 Pick a stand-in target (phone), get its (x, y)
+- [x] B5 detect.py, commit and push
 
 ## Body (Dec 30 - Jan 9)
 - [ ] Y1 Voltage, current, ground; plan wiring
