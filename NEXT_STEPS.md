@@ -7,7 +7,7 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 ## Now
 - [ ] Start: VS Code > Remote-SSH > frank > ~/mosquito_project. Then `git pull`, `source venv/bin/activate`, `webcam-off`, `python yolo_live.py`
 - [x] Screen side of the phone at 2 m: works well (2026-12-23, by eye, NCNN)
-- [ ] Heat: confirm with a 10-minute run of detect.py: `bash ~/heat_test/run.sh` on the Pi (logs to ~/heat_test/log.csv). Goal: under 75 C
+- [ ] Heat: 10-minute run missed the 75 C goal. Reseat the cooler (check thermal pads and pins), rerun `bash ~/heat_test/run.sh` on the Pi. If still hot, lower the cap to 7.5 fps (a third cap.grab() in detect.py)
 - [x] Tried `imgsz=320`, went back to the default (numbers under B3)
 - [x] NCNN installed, detect.py uses it with a 10 fps cap. Model folder is git-ignored; export command is in detect.py
 - [ ] When both pass: tick B3, start Y1
@@ -48,7 +48,8 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
   - NCNN 2026-12-23 (15 s benchmark each, 1280x720 frames, 384x640 model input): 41.1 ms/frame (24.3 fps) vs PyTorch 210 ms (4.8 fps). Same objects on the test image. Uncapped it still reached 79.6 C
   - detect.py with NCNN + 10 fps cap, 60 s run, cooler (Armor Lite V5) with outer case off: 9.98 fps, peak in sampled log rows 74.1 C, get_throttled 0x0. Still climbing slowly, so not a steady-state number
   - 2 m test 2026-12-23 (by eye, detect.py with NCNN): screen side works well, back doesn't. Likely cause: reflections off the silver case (not tested)
-  - Still to confirm for B3: timed 10-minute temperature run
+  - 10-minute run 2026-12-23 (599 s, logged every 2 s, NCNN, 10 fps cap, fullscreen window, outer case off, started warm): 9.9 fps, peak 81.2 C, mean 79.3 C after 5 min. Soft temperature limit reached (0x80000), no hard throttling or undervoltage flags. Fan 7475 rpm at the end
+  - Still open for B3: heat under 75 C
 - [x] B4 Pick a stand-in target (phone), get its (x, y)
 - [x] B5 detect.py, commit and push
 
