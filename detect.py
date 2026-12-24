@@ -19,6 +19,9 @@ if __name__ == "__main__":
     cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+    # Fill the monitor. Only the display is scaled, so (x, y) stays in 1280x720 pixels
+    cv2.namedWindow("detect", cv2.WINDOW_NORMAL)
+    cv2.setWindowProperty("detect", cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
     while True:
         # Skip 2 of every 3 camera frames: 30 fps becomes 10, so the chip can rest
         cap.grab()
