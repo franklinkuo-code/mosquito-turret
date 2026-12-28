@@ -12,6 +12,7 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 - [x] NCNN installed, detect.py uses it with a 10 fps cap. Model folder is git-ignored; export command is in detect.py
 - [x] Finish Y1: four multimeter checks done, readings in docs/wiring.md
 - [ ] Y2: wire the PCA9685 and one servo, write servo_test.py, measure the supply again while the servo moves (5.4 V with no load)
+  - 2026-12-27: Pi wired to the PCA9685, I2C turned on, `i2cdetect -y 1` shows 0x40 and 0x70. Next: 5 V to the green terminal (guide Step 3)
 - [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
 - [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
@@ -60,7 +61,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 
 ## Body (Dec 30 - Jan 9)
 - [x] Y1 Voltage, current, ground; plan wiring (docs/wiring.md, checks passed 2026-12-27)
-- [ ] Y2 One servo on the PCA9685, servo_test.py
+- [ ] Y2 One servo on the PCA9685, servo_test.py  <- IN PROGRESS: board detected 2026-12-27
 - [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
