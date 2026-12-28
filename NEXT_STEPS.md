@@ -77,7 +77,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - Webcam Brio 100 = /dev/video0 (uvcvideo). Always set FOURCC MJPG before width/height.
 - OpenCV 5.1.0 in venv (pip opencv-python). DISPLAY=:0 in ~/.bashrc; monitor 1920x1080, so two windows at 960x540.
 - B2 guide: https://claude.ai/artifact/DHxjKM8JeMDYsrVwK8fcYK
-- Y1 guide (illustrated): https://claude.ai/artifact/XBCc2BscobPBNVnWV1MBNj
+- Y1 and Y2 guide (illustrated, Y2 is six steps shown one at a time): https://claude.ai/artifact/XBCc2BscobPBNVnWV1MBNj
 
 ## Decisions (2026-12-20)
 - Target: a stand-in object for v1. Real mosquitoes would need a much better camera, so the final target may be something bigger.
