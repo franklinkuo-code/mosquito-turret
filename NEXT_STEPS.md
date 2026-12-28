@@ -1,6 +1,6 @@
-# Next steps (updated 2026-12-26)
+# Next steps (updated 2026-12-27)
 
-Status 2026-12-23: Brain (B1-B5) done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y1. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
+Status 2026-12-27: Brain (B1-B5) and Y1 done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y2. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
@@ -10,7 +10,9 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 - [x] Heat: fixed by fitting the cooler's thermal pads (numbers under B3). Rerun any time with `bash ~/heat_test/run.sh` on the Pi
 - [x] Tried `imgsz=320`, went back to the default (numbers under B3)
 - [x] NCNN installed, detect.py uses it with a 10 fps cap. Model folder is git-ignored; export command is in detect.py
-- [ ] Finish Y1: do the four multimeter checks in docs/wiring.md and fill in the readings
+- [x] Finish Y1: four multimeter checks done, readings in docs/wiring.md
+- [ ] Y2: wire the PCA9685 and one servo, write servo_test.py, measure the supply again while the servo moves (5.4 V with no load)
+- [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
 - [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
 - [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
@@ -57,7 +59,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - [x] B5 detect.py, commit and push
 
 ## Body (Dec 30 - Jan 9)
-- [ ] Y1 Voltage, current, ground; plan wiring  <- IN PROGRESS: plan written in docs/wiring.md (2026-12-26), multimeter checks left
+- [x] Y1 Voltage, current, ground; plan wiring (docs/wiring.md, checks passed 2026-12-27)
 - [ ] Y2 One servo on the PCA9685, servo_test.py
 - [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on

@@ -41,10 +41,12 @@ Black probe in COM, red in V/Ohm, never the A socket.
 
 | Check | Expect | Measured | Date |
 |---|---|---|---|
-| Continuity, probes touching | beep | | |
-| 1 kOhm resistor | about 950 to 1050 Ohm (5% part) | | |
-| Kill switch ON, supply plugged in, adapter + to - (DC volts) | about +5 V; a minus sign means the leads or polarity are reversed | | |
-| Kill switch OFF, same probes | falls to about 0 V | | |
+| Continuity, probes touching | beep | beep | 2026-12-26 |
+| 1 kOhm resistor | about 950 to 1050 Ohm (5% part) | 1005 Ohm | 2026-12-26 |
+| Kill switch ON, supply plugged in, adapter + to - (DC volts) | about +5 V; a minus sign means the leads or polarity are reversed | 5.4 V | 2026-12-27 |
+| Kill switch OFF, same probes | falls to about 0 V | 0 V | 2026-12-27 |
+
+The 5.4 V reading is with no load. Measure again with a servo moving (Y2). Before Y4, check the laser's rated maximum voltage against the measured supply, not the 5 V on the label.
 
 ## Order of work
 1. Unplug everything before moving a wire.
