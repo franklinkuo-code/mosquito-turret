@@ -14,6 +14,7 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 - [ ] Y2: wire the PCA9685 and one servo, write servo_test.py, measure the supply again while the servo moves (5.4 V with no load)
   - 2026-12-27: Pi wired to the PCA9685, I2C turned on, `i2cdetect -y 1` shows 0x40 and 0x70. Next: 5 V to the green terminal (guide Step 3)
 - [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
+- [ ] While building, record: detect.py finding the phone, caliper readings vs the CAD, and photos of the four multimeter checks
 - [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
 - [ ] Run motion.py on the Pi and check the blue circle settles on the red dot
