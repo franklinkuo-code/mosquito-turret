@@ -1,4 +1,4 @@
-# Next steps (updated 2026-12-29)
+# Next steps (updated 2026-12-30)
 
 Status 2026-12-27: Brain (B1-B5) and Y1 done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y2. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
@@ -15,6 +15,7 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
   - 2026-12-27: Pi wired to the PCA9685, I2C turned on, `i2cdetect -y 1` shows 0x40 and 0x70. Next: 5 V to the green terminal (guide Step 3)
   - 2026-12-29: board was missing from the scan, back after a restart (cause not confirmed; check the SDA/SCL wires if it drops again). SSH also reset every connection until that restart, cause unknown
   - 2026-12-29: ServoKit installed on the Pi, servo_test.py written and opens the board. Not run with a servo yet. After ServoKit runs, the scan shows only 0x40 until the board loses power; that is normal
+  - 2026-12-30: guide Steps 3-4 done. Green terminal reads 5.4 V with no servo (multimeter, entered in the guide). One servo plugged into channel 0. Next: run servo_test.py (Step 5)
 - [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
 - [ ] While building, record: detect.py finding the phone, caliper readings vs the CAD, and photos of the four multimeter checks
 - [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test
