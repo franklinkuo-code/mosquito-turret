@@ -2,3 +2,5 @@ opencv-python~=5.1.0
 ultralytics~=8.4.254
 ncnn~=1.0.20261020
 pnnx~=20261020.0
+adafruit-circuitpython-servokit~=1.3.24
+gpiod>=2.2.2,<3
