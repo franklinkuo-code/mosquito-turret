@@ -70,7 +70,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 ## Body (Dec 30 - Jan 9)
 - [x] Y1 Voltage, current, ground; plan wiring (docs/wiring.md, checks passed 2026-12-27)
 - [x] Y2 One servo on the PCA9685, servo_test.py (moved 2026-12-30)
-- [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)  <- NEXT
+- [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)  <- NEXT: Step 1 (measure parts) in https://claude.ai/artifact/2evqbk23paWpbDo5YVPAHn
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
 
@@ -80,6 +80,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 
 ## Portfolio (recruiting depends on this)
 - [ ] Photos + short video of each milestone (add the first one to README.md: motion.py tracking the bottle)
+  - 2026-12-30: first servo test (silent clip, photos) is on the portfolio site and in README; originals in engineering-recruiting/notes/media/
 - [ ] Fill in resume numbers: fps, range, aim error, loop latency
 
 ## Pi setup facts (2026-12-20)
