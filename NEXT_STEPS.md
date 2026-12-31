@@ -18,6 +18,7 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
   - 2026-12-30: guide Steps 3-4 done. Green terminal reads 5.4 V with no servo (multimeter, entered in the guide). One servo plugged into channel 0. Next: run servo_test.py (Step 5)
   - 2026-12-30: first servo runs did nothing because 5 V stopped between the green terminal and the servo pins on both boards. Now on board 2 with a purple 5 V wire to the side V+ pin (readings in docs/wiring.md)
   - 2026-12-30: FIRST SERVO MOVEMENT. Second servo on board 2 jumped when the kill switch went on, with all channels holding 120 degrees (1747 us). VCC, OE and the PWM outputs checked OK by multimeter. Still to do: watch a full servo_test.py sweep, measure voltage while moving (Step 6), retest the first servo
+  - 2026-12-30: Step 6 FAILED. Red servo pin on channel 15: 5.4 V with the servo still, 4.02 V lowest during a 20 degree sweep (multimeter, one servo, no arm, purple jumper to side V+). Needs 4.8 V or more. Next: find the drop by measuring at the adapter screws during a sweep. Do not add the second servo yet
   - [ ] Get a refund or replacement for the PCA9685 2-pack
 - [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
 - [ ] While building, record: detect.py finding the phone, caliper readings vs the CAD, and photos of the four multimeter checks
