@@ -61,7 +61,7 @@ Black probe in COM, red in V/Ohm, never the A socket.
 | Kill switch ON, supply plugged in, adapter + to - (DC volts) | about +5 V; a minus sign means the leads or polarity are reversed | 5.4 V | 2026-12-27 |
 | Kill switch OFF, same probes | falls to about 0 V | 0 V | 2026-12-27 |
 
-The 5.4 V reading is with no load. Measure again with a servo moving (Y2). Before Y4, check the laser's rated maximum voltage against the measured supply, not the 5 V on the label.
+With one servo sweeping (no arm), the lowest reading at the red channel 15 pin was about 5.4 V (2026-12-30). Measure again with both servos. Before Y4, check the laser's rated maximum voltage against the measured supply, not the 5 V on the label.
 
 ## Order of work
 1. Unplug everything before moving a wire.

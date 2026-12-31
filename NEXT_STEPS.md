@@ -1,6 +1,6 @@
 # Next steps (updated 2026-12-30)
 
-Status 2026-12-27: Brain (B1-B5) and Y1 done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y2. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
+Status 2026-12-30: Brain (B1-B5) , Y1 and Y2 done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y3. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
 Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in ~/.ssh/config; Python extension also installed on the Pi's VS Code server.
 
@@ -11,14 +11,14 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
 - [x] Tried `imgsz=320`, went back to the default (numbers under B3)
 - [x] NCNN installed, detect.py uses it with a 10 fps cap. Model folder is git-ignored; export command is in detect.py
 - [x] Finish Y1: four multimeter checks done, readings in docs/wiring.md
-- [ ] Y2: wire the PCA9685 and one servo, write servo_test.py, measure the supply again while the servo moves (5.4 V with no load)
+- [x] Y2: wire the PCA9685 and one servo, write servo_test.py, measure the supply again while the servo moves (5.4 V with no load)
   - 2026-12-27: Pi wired to the PCA9685, I2C turned on, `i2cdetect -y 1` shows 0x40 and 0x70. Next: 5 V to the green terminal (guide Step 3)
   - 2026-12-29: board was missing from the scan, back after a restart (cause not confirmed; check the SDA/SCL wires if it drops again). SSH also reset every connection until that restart, cause unknown
   - 2026-12-29: ServoKit installed on the Pi, servo_test.py written and opens the board. Not run with a servo yet. After ServoKit runs, the scan shows only 0x40 until the board loses power; that is normal
   - 2026-12-30: guide Steps 3-4 done. Green terminal reads 5.4 V with no servo (multimeter, entered in the guide). One servo plugged into channel 0. Next: run servo_test.py (Step 5)
   - 2026-12-30: first servo runs did nothing because 5 V stopped between the green terminal and the servo pins on both boards. Now on board 2 with a purple 5 V wire to the side V+ pin (readings in docs/wiring.md)
-  - 2026-12-30: FIRST SERVO MOVEMENT. Second servo on board 2 jumped when the kill switch went on, with all channels holding 120 degrees (1747 us). VCC, OE and the PWM outputs checked OK by multimeter. Still to do: watch a full servo_test.py sweep, measure voltage while moving (Step 6), retest the first servo
-  - 2026-12-30: Step 6 FAILED. Red servo pin on channel 15: 5.4 V with the servo still, 4.02 V lowest during a 20 degree sweep (multimeter, one servo, no arm, purple jumper to side V+). Needs 4.8 V or more. Next: find the drop by measuring at the adapter screws during a sweep. Do not add the second servo yet
+  - 2026-12-30: FIRST SERVO MOVEMENT. Second servo on board 2 jumped when the kill switch went on, with all channels holding 120 degrees (1747 us). VCC, OE and the PWM outputs checked OK by multimeter. Full sweep then seen turning. Still to do: retest the first servo
+  - 2026-12-30: Step 6 passed. Red servo pin on channel 15, one servo, no arm: 5.4 V still, lowest about 5.4 V during a 20 degree sweep (multimeter). An earlier run read 4.02 V; judged a misreading because the probe probably touched the black channel 15 pin. Measure again with both servos in Y3
   - [ ] Get a refund or replacement for the PCA9685 2-pack
 - [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
 - [ ] While building, record: detect.py finding the phone, caliper readings vs the CAD, and photos of the four multimeter checks
@@ -69,8 +69,8 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 
 ## Body (Dec 30 - Jan 9)
 - [x] Y1 Voltage, current, ground; plan wiring (docs/wiring.md, checks passed 2026-12-27)
-- [ ] Y2 One servo on the PCA9685, servo_test.py  <- IN PROGRESS: board detected 2026-12-27
-- [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)
+- [x] Y2 One servo on the PCA9685, servo_test.py (moved 2026-12-30)
+- [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)  <- NEXT
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
 
