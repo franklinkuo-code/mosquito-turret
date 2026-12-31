@@ -16,6 +16,8 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
   - 2026-12-29: board was missing from the scan, back after a restart (cause not confirmed; check the SDA/SCL wires if it drops again). SSH also reset every connection until that restart, cause unknown
   - 2026-12-29: ServoKit installed on the Pi, servo_test.py written and opens the board. Not run with a servo yet. After ServoKit runs, the scan shows only 0x40 until the board loses power; that is normal
   - 2026-12-30: guide Steps 3-4 done. Green terminal reads 5.4 V with no servo (multimeter, entered in the guide). One servo plugged into channel 0. Next: run servo_test.py (Step 5)
+  - 2026-12-30: first servo runs did nothing because 5 V stopped between the green terminal and the servo pins on both boards. Now on board 2 with a purple 5 V wire to the side V+ pin (readings in docs/wiring.md)
+  - [ ] Get a refund or replacement for the PCA9685 2-pack
 - [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
 - [ ] While building, record: detect.py finding the phone, caliper readings vs the CAD, and photos of the four multimeter checks
 - [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test

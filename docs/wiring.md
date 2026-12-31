@@ -12,7 +12,7 @@ Pi 5 (own USB-C supply) ------- pin 6 GND ------------------+   shared ground
 ## Connections
 | # | From | To | Why |
 |---|---|---|---|
-| 1 | 5 V supply, kill switch, adapter + | PCA9685 green terminal V+ | Servo power |
+| 1 | 5 V supply, kill switch, adapter + | PCA9685 side header **V+** pin (purple wire, since 2026-12-30) | Servo power. Workaround, see below |
 | 2 | Adapter - | PCA9685 green terminal GND | Return path |
 | 3 | Pi pin 1 (3.3 V) | PCA9685 VCC | Powers the chip only |
 | 4 | Pi pin 3 (SDA) | PCA9685 SDA | I2C data |
@@ -21,7 +21,22 @@ Pi 5 (own USB-C supply) ------- pin 6 GND ------------------+   shared ground
 | 7 | Pan servo | Channel 0 | Brown GND, red V+, orange signal |
 | 8 | Tilt servo | Channel 1 | Same |
 
-**V+ and VCC are different pins.** VCC gets 3.3 V from the Pi. 5 V on VCC would pull SDA/SCL to 5 V and can damage the Pi. Leave the V+ pin on the 6-pin side header empty.
+**V+ and VCC are different pins.** VCC gets 3.3 V from the Pi. 5 V on VCC would pull SDA/SCL to 5 V and can damage the Pi. The side header V+ pin sits right next to VCC, so check the purple wire before every power-on.
+
+## V+ workaround (2026-12-30)
+On both boards from the 2-pack, 5 V at the green terminal does not reach the servo pins. Multimeter readings:
+
+| Where | Reading |
+|---|---|
+| Green terminal screws, both boards | 5.4 V |
+| Terminal solder joints, board 2 | 5.4 V |
+| Side V+ pin, fed from the green terminal | about 0 V (board 1), about 0.7 V (board 2) |
+| Red servo pin, fed from the side V+ pin, no servo (board 2) | 5.4 V |
+
+- Polarity was checked with a continuity test on board 1: the black wire screw is GND. Cause on the boards not confirmed.
+- Fix in use on board 2: purple wire from adapter + to the side V+ pin. **Purple = 5 V.** Black stays on the green terminal GND.
+- This skips any reverse-polarity protection at the terminal. Check polarity with the meter after any rewiring.
+- Replace the boards before the final build.
 
 ## Laser (Y4, only if the label says Class 2, <1 mW)
 | From | To |
