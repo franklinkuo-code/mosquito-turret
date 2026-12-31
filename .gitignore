@@ -13,3 +13,4 @@ __pycache__/
 frames/
 *.jpg
 *.mp4
+!docs/*.jpg
