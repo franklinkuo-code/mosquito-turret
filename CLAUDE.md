@@ -8,7 +8,7 @@ Raspberry Pi 5 + Logitech Brio 100 + YOLO finds a target; PCA9685-driven MG90S p
 - Plan artifacts on claude.ai: "Mosquito Turret Walkthrough", "Turret B1 Python Basics".
 
 ## Files now
-- `see.py`: live view + fps counter. `motion.py`: background-subtraction tracker with smoothing. `hello.py`: first test.
+- `see.py`: live view + fps counter. `motion.py`: background-subtraction tracker with smoothing. `hello.py`: first test. `laser.py`: Y4 laser switch on GPIO 17, with a test menu.
 - `cad/`: STEP and drill template, exported from the 3D Builds artifact linked in README. Edit the design there, then re-export.
 - `NEXT_STEPS.md`: status and plan. Read it first and update it before ending a session.
 

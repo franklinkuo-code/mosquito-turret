@@ -1,4 +1,4 @@
-# Next steps (updated 2026-12-30)
+# Next steps (updated 2027-01-01)
 
 Status 2026-12-30: Brain (B1-B5) , Y1 and Y2 done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y3. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
@@ -20,7 +20,7 @@ Laptop: VS Code + Remote-SSH + Python extension installed; `ssh frank` alias in 
   - 2026-12-30: FIRST SERVO MOVEMENT. Second servo on board 2 jumped when the kill switch went on, with all channels holding 120 degrees (1747 us). VCC, OE and the PWM outputs checked OK by multimeter. Full sweep then seen turning. Still to do: retest the first servo
   - 2026-12-30: Step 6 passed. Red servo pin on channel 15, one servo, no arm: 5.4 V still, lowest about 5.4 V during a 20 degree sweep (multimeter). An earlier run read 4.02 V; judged a misreading because the probe probably touched the black channel 15 pin. Measure again with both servos in Y3
   - [ ] Get a refund or replacement for the PCA9685 2-pack
-- [ ] Before Y4: check the laser's rated maximum voltage covers the measured supply voltage
+- [ ] Before the laser is connected: LED failure tests pass (kill -9 is the one most likely to fail) and the voltage at the laser is 2.6 to 5 V
 - [ ] While building, record: detect.py finding the phone, caliper readings vs the CAD, and photos of the four multimeter checks
 - [ ] Optional: raise the 10 fps cap in detect.py (heat headroom is there now), then rerun the heat test
 - [x] Sync the Pi with GitHub, install ultralytics 8.4.254
@@ -71,7 +71,7 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - [x] Y1 Voltage, current, ground; plan wiring (docs/wiring.md, checks passed 2026-12-27)
 - [x] Y2 One servo on the PCA9685, servo_test.py (moved 2026-12-30)
 - [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)  <- NEXT: Step 1 (measure parts) in https://claude.ai/artifact/2evqbk23paWpbDo5YVPAHn
-- [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on
+- [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on. Guide: https://claude.ai/artifact/4sxpMHaLXewAse2zV5Xzwh (Steps 1-4 use an LED and can be done before Y3 is finished). laser.py written 2027-01-01, tested only against a fake GPIO, not on the Pi
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
 
 ## Nervous system (Jan 10-17, all done Jan 19)

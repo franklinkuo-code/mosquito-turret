@@ -45,9 +45,11 @@ On both boards from the 2-pack, 5 V at the green terminal does not reach the ser
 | 2N2222 base | 10 kOhm resistor to GND (keeps the laser off if the Pi wire is loose) |
 | 2N2222 emitter | GND (Pi pin 9) |
 | 2N2222 collector | Laser minus |
-| Laser plus | Switched 5 V: V+ pin of an unused PCA9685 channel, only if the module is rated 5 V |
+| Laser plus | 1N4007 diode (stripe toward the laser), fed from switched 5 V: the red V+ pin of PCA9685 channel 15 |
 
 - Feeding the laser from switched 5 V makes the kill switch cut the servos and the laser. The CAD build steps left this supply pin open and assumed the switch cut the servos only.
+- The diode is there because the supply measured 5.4 V and Quarton datasheets for this laser disagree on the maximum (5 V or 6 V). Expect about 4.6 V at the laser; measure it with the LED stand-in first. The laser label wins.
+- The laser body is connected to its plus side: keep it off grounded metal.
 - Base current: (3.3 - 0.7) V / 1 kOhm = 2.6 mA.
 - 2N2222 pin order varies by maker. Check the datasheet for the marking on the part.
 - The 2N2222 is in the electronics fun kit (ELEGOO E3 on the shopping list), marked PN2222. Found 2027-01-01.
