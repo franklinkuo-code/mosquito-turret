@@ -50,7 +50,7 @@ On both boards from the 2-pack, 5 V at the green terminal does not reach the ser
 - Feeding the laser from switched 5 V makes the kill switch cut the servos and the laser. The CAD build steps left this supply pin open and assumed the switch cut the servos only.
 - Base current: (3.3 - 0.7) V / 1 kOhm = 2.6 mA.
 - 2N2222 pin order varies by maker. Check the datasheet for the marking on the part.
-- The 2N2222 should be in the ELEGOO E3 kit (on the shopping list, purchase not confirmed), marked PN2222.
+- The 2N2222 is in the electronics fun kit (ELEGOO E3 on the shopping list), marked PN2222. Found 2027-01-01.
 
 ### Resistor colors
 | Resistor | Seen on the part (2027-01-01) | Standard 5-band code | Same code read from the other end |
