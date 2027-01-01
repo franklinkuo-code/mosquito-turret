@@ -50,6 +50,16 @@ On both boards from the 2-pack, 5 V at the green terminal does not reach the ser
 - Feeding the laser from switched 5 V makes the kill switch cut the servos and the laser. The CAD build steps left this supply pin open and assumed the switch cut the servos only.
 - Base current: (3.3 - 0.7) V / 1 kOhm = 2.6 mA.
 - 2N2222 pin order varies by maker. Check the datasheet for the marking on the part.
+- The 2N2222 should be in the ELEGOO E3 kit (on the shopping list, purchase not confirmed), marked PN2222.
+
+### Resistor colors
+| Resistor | Seen on the part (2027-01-01) | Standard 5-band code | Same code read from the other end |
+|---|---|---|---|
+| 1 kOhm | maroon, brown, black, brown | brown, black, black, brown + brown | brown, brown, black, black, brown |
+| 10 kOhm | brown, orange, black, brown | brown, black, black, red + brown | brown, red, black, black, brown |
+
+- The colors seen fit the code read from the other end, with the two black bands counted as one and red looking orange. Not confirmed.
+- Check with the multimeter before wiring: about 1 kOhm and 10 kOhm. If the orange band is really orange, that part is 100 kOhm.
 
 ## Multimeter checks (nothing connected to the Pi or PCA9685)
 Black probe in COM, red in V/Ohm, never the A socket.
