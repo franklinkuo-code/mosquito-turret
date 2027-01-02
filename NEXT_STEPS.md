@@ -1,4 +1,4 @@
-# Next steps (updated 2027-01-01)
+# Next steps (updated 2027-01-02)
 
 Status 2026-12-30: Brain (B1-B5) , Y1 and Y2 done. detect.py runs on the Pi at 10 fps and stays cool. Next: Y3. motion.py's smoothing fix is on the Pi; its live check isn't confirmed.
 On the Pi, a hello.py edit and .vscode/settings.json were left uncommitted on purpose (as of Dec 20).
@@ -72,6 +72,10 @@ If Body slips past Jan 9, cut the Kalman filter first. Never cut the safety chec
 - [x] Y2 One servo on the PCA9685, servo_test.py (moved 2026-12-30)
 - [ ] Y3 Build pan-tilt from the CAD, aim(pan, tilt)  <- NEXT: Step 1 (measure parts) in https://claude.ai/artifact/2evqbk23paWpbDo5YVPAHn
 - [ ] Y4 Laser via 2N2222 + 1 kOhm, kill switch, glasses on. Guide: https://claude.ai/artifact/4sxpMHaLXewAse2zV5Xzwh (Steps 1-4 use an LED and can be done before Y3 is finished). laser.py written 2027-01-01, tested only against a fake GPIO, not on the Pi
+  - 2027-01-02: LED version built and wired to the Pi and PCA9685. Franklin reports all five Step 3 meter checks pass, plus beeps from the - rail to the Pi USB shell and from row 20 to adapter + (kill switch on). No exact readings recorded
+  - NEXT: guide Step 4. Kill switch off, boot the Pi, kill switch on (LED must stay dark), `git pull` on the Pi, run laser.py, measure row 15 to row 7 during an `h` hold, then the seven failure tests. Step 4 had not been reported as started
+  - Not confirmed: LED long leg in row 10 (if it never lights, turn it around first). The blue jumper from 5a to the - rail slipped out once; tug-test it or replace it
+  - Servo is unplugged and stays off until Step 7. Only one servo has been installed so far; tilt comes in Y3
 - [ ] Y5-6 Calibrate, pixel_to_angle, click-to-aim (within ~2 cm)
 
 ## Nervous system (Jan 10-17, all done Jan 19)
